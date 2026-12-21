@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit these)
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+service-account*.json
+*-credentials.json
+
+# AI Studio internal metadata
+.aistudio/
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+tmp/
+
+# Local editor settings (keep extensions recommendation if added)
+.vscode/*
+!.vscode/extensions.json

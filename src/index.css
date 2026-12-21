@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-electric: #3765F5;
+  --color-electric-dark: #254ED8;
+  --color-electric-soft: #E8EEFF;
+  --color-tangerine: #FF7139;
+  --color-tangerine-dark: #E2541C;
+  --color-tangerine-soft: #FFF0E8;
+  --color-sun: #FFD447;
+  --color-sun-soft: #FFF6D6;
+  --color-lime: #B9E84B;
+  --color-lime-soft: #EFFAD2;
+  --color-lavender: #C7B8FF;
+  --color-lavender-soft: #EFEBFF;
+  --color-canvas: #FAFAF7;
+  --color-canvas-dim: #F1F0EA;
+  --color-ink: #17181D;
+  --color-ink-soft: #2E303B;
+  --color-slate-muted: #5F6372;
+  --color-editor: #17181D;
+  --color-editor-bar: #22242C;
+  --color-danger: #DC3D3A;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAFAF7;
+    color: #17181D;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom remote collaborative cursor & selection decorations driven by Yjs Awareness */
+.pairwise-remote-caret-mentor {
+  border-left: 2px solid #3765F5;
+  margin-left: -1px;
+  pointer-events: none;
+}
+
+.pairwise-remote-caret-student {
+  border-left: 2px solid #FF7139;
+  margin-left: -1px;
+  pointer-events: none;
+}
+
+.pairwise-remote-selection-mentor {
+  background-color: rgba(55, 101, 245, 0.28);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.pairwise-remote-selection-student {
+  background-color: rgba(255, 113, 57, 0.28);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.pairwise-remote-cursor-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 45;
+  box-shadow: 0 2px 8px rgba(10, 12, 18, 0.45);
+  transition: transform 0.1s ease-out;
+}
+
+.pairwise-remote-cursor-label--mentor {
+  background-color: #3765F5;
+  color: #FFFFFF;
+}
+
+.pairwise-remote-cursor-label--student {
+  background-color: #FF7139;
+  color: #17181D;
+}
+
+.pairwise-remote-cursor-label--offset-up {
+  transform: translateY(-16px);
+}
+
+.pairwise-remote-cursor-label--offset-down {
+  transform: translateY(16px);
+}
+
+.pairwise-remote-cursor-label--offset-right {
+  transform: translateX(12px);
+}
+
+/* Subtle attention ring when mentor starts a meeting for a waiting student */
+@keyframes pairwiseJoinGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(185, 232, 75, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(185, 232, 75, 0);
+  }
+}
+
+.pairwise-join-ready {
+  animation: pairwiseJoinGlow 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pairwise-join-ready {
+    animation: none;
+  }
+}
+
+/* Clean scrollbars */
+.pairwise-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.pairwise-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pairwise-scroll::-webkit-scrollbar-thumb {
+  background: rgba(23, 24, 29, 0.18);
+  border-radius: 9999px;
+}
+.pairwise-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 24, 29, 0.32);
+}

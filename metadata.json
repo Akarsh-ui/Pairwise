@@ -1,0 +1,6 @@
+{
+  "name": "Pairwise",
+  "description": "1-on-1 mentor-student collaboration platform with mentor-controlled live coding, WebRTC video, and real-time session chat.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
