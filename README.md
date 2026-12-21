@@ -1,19 +1,23 @@
 # Pairwise – Real-Time Mentor–Student Collaboration Platform
 
-\<p align="center">  <img src="./screenshots/login-signup.png" alt="Pairwise login and signup interface" width="100%" />
-<img src="./screenshots/mentor-dashboard.png" alt="Pairwise mentor dashboard" width="100%" />
-<img src="./screenshots/student-dashboard.png" alt="Pairwise student dashboard" width="100%" />
-<img src="./screenshots/session-management.png" alt="Pairwise session management interface" width="100%" />
-<img src="./screenshots/code-editor.png" alt="Pairwise collaborative code editor" width="100%" />
-<img src="./screenshots/live-meeting.png" alt="Pairwise live meeting interface" width="100%" />
+<p align="center">
+  <img src="./screenshots/login-signup.png" alt="Pairwise login and signup interface" width="100%" />
+  <img src="./screenshots/mentor-dashboard.png" alt="Pairwise mentor dashboard" width="100%" />
+  <img src="./screenshots/student-dashboard.png" alt="Pairwise student dashboard" width="100%" />
+  <img src="./screenshots/session-management.png" alt="Pairwise session management interface" width="100%" />
+  <img src="./screenshots/code-editor.png" alt="Pairwise collaborative code editor" width="100%" />
+  <img src="./screenshots/live-meeting.png" alt="Pairwise live meeting interface" width="100%" />
+</p>
 
-\<p align="center">   \<b>A collaborative learning environment connecting mentors and students through live coding, video communication, and real-time interaction.\</b> \</p>
+<p align="center">
+  <b>A collaborative learning environment connecting mentors and students through live coding, video communication, and real-time interaction.</b>
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://pairwise-lpn4.onrender.com/](https://pairwise-lpn4.onrender.com/)">
-&#x20;   \<img src="[https://img.shields.io/badge/🚀%20LIVE%20DEMO-Visit%20Pairwise-orange?style=for-the-badge](https://img.shields.io/badge/🚀%20LIVE%20DEMO-Visit%20Pairwise-orange?style=for-the-badge)" alt="Live Demo" />
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://pairwise-lpn4.onrender.com/">
+    <img src="https://img.shields.io/badge/🚀%20LIVE%20DEMO-Visit%20Pairwise-orange?style=for-the-badge" alt="Live Demo" />
+  </a>
+</p>
 
 ---
 
@@ -69,14 +73,14 @@ The project is motivated by the growing importance of interactive and collaborat
 
 The design draws on several established technical concepts:
 
-| Area                       | Concept Applied                                              |
-| -------------------------- | ------------------------------------------------------------ |
-| Collaborative learning     | Direct mentor–student interaction                            |
-| Real-time communication    | WebRTC-based audio and video                                 |
-| Distributed collaboration  | Yjs shared document synchronization                          |
-| Event-driven architecture  | Socket.IO communication                                      |
-| Secure authentication      | Firebase Authentication and server-side session verification |
-| Relational data management | PostgreSQL and Drizzle ORM                                   |
+| Area | Concept Applied |
+|---|---|
+| Collaborative learning | Direct mentor–student interaction |
+| Real-time communication | WebRTC-based audio and video |
+| Distributed collaboration | Yjs shared document synchronization |
+| Event-driven architecture | Socket.IO communication |
+| Secure authentication | Firebase Authentication and server-side session verification |
+| Relational data management | PostgreSQL and Drizzle ORM |
 
 ### Technical Research Areas
 
@@ -167,87 +171,87 @@ All screenshots are stored in the `screenshots/` directory of this repository.
 
 ### 1. Login and Signup
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="55%">
-&#x20;     \<img src="./screenshots/01-login-signup.png" alt="Pairwise login and signup interface" width="100%" />
-&#x20;   \</td>
-&#x20;   \<td width="45%">
-&#x20;     \<b>Authentication Interface\</b>
-&#x20;     \<p>The login and signup interface provides users with access to the Pairwise platform. It supports account registration and authentication, allowing mentors and students to securely access their respective workspaces.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="55%">
+      <img src="./screenshots/login-signup.png" alt="Pairwise login and signup interface" width="100%" />
+    </td>
+    <td width="45%">
+      <b>Authentication Interface</b>
+      <p>The login and signup interface provides users with access to the Pairwise platform. It supports account registration and authentication, allowing mentors and students to securely access their respective workspaces.</p>
+    </td>
+  </tr>
+</table>
 
 ### 2. Mentor Dashboard
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="55%">
-&#x20;     \<img src="./screenshots/02-mentor-dashboard.png" alt="Pairwise mentor dashboard" width="100%" />
-&#x20;   \</td>
-&#x20;   \<td width="45%">
-&#x20;     \<b>Mentor Workspace\</b>
-&#x20;     \<p>The mentor dashboard provides an overview of connected students, scheduled mentorship sessions, and session activities. Mentors can manage their mentorship workflow from a centralized interface.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="55%">
+      <img src="./screenshots/mentor-dashboard.png" alt="Pairwise mentor dashboard" width="100%" />
+    </td>
+    <td width="45%">
+      <b>Mentor Workspace</b>
+      <p>The mentor dashboard provides an overview of connected students, scheduled mentorship sessions, and session activities. Mentors can manage their mentorship workflow from a centralized interface.</p>
+    </td>
+  </tr>
+</table>
 
 ### 3. Student Dashboard
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="55%">
-&#x20;     \<img src="./screenshots/03-student-dashboard.png" alt="Pairwise student dashboard" width="100%" />
-&#x20;   \</td>
-&#x20;   \<td width="45%">
-&#x20;     \<b>Student Workspace\</b>
-&#x20;     \<p>The student dashboard displays relevant mentorship information and upcoming sessions. Students can view their scheduled meetings and access active sessions when they are made available by their mentors.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="55%">
+      <img src="./screenshots/student-dashboard.png" alt="Pairwise student dashboard" width="100%" />
+    </td>
+    <td width="45%">
+      <b>Student Workspace</b>
+      <p>The student dashboard displays relevant mentorship information and upcoming sessions. Students can view their scheduled meetings and access active sessions when they are made available by their mentors.</p>
+    </td>
+  </tr>
+</table>
 
 ### 4. Session Management
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="55%">
-&#x20;     \<img src="./screenshots/04-session-management.png" alt="Pairwise session management interface" width="100%" />
-&#x20;   \</td>
-&#x20;   \<td width="45%">
-&#x20;     \<b>Session Scheduling and Management\</b>
-&#x20;     \<p>Mentors can create mentorship sessions, schedule meetings, manage session details, and generate invitation links for students. The session lifecycle is managed through role-based permissions.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="55%">
+      <img src="./screenshots/session-management.png" alt="Pairwise session management interface" width="100%" />
+    </td>
+    <td width="45%">
+      <b>Session Scheduling and Management</b>
+      <p>Mentors can create mentorship sessions, schedule meetings, manage session details, and generate invitation links for students. The session lifecycle is managed through role-based permissions.</p>
+    </td>
+  </tr>
+</table>
 
 ### 5. Collaborative Code Editor
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="55%">
-&#x20;     \<img src="./screenshots/05-collaborative-code-editor.png" alt="Pairwise collaborative code editor" width="100%" />
-&#x20;   \</td>
-&#x20;   \<td width="45%">
-&#x20;     \<b>Real-Time Coding Workspace\</b>
-&#x20;     \<p>The shared coding workspace uses Monaco Editor and Yjs to support collaborative programming. Changes made by one participant are synchronized with the other participant in real time.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="55%">
+      <img src="./screenshots/code-editor.png" alt="Pairwise collaborative code editor" width="100%" />
+    </td>
+    <td width="45%">
+      <b>Real-Time Coding Workspace</b>
+      <p>The shared coding workspace uses Monaco Editor and Yjs to support collaborative programming. Changes made by one participant are synchronized with the other participant in real time.</p>
+    </td>
+  </tr>
+</table>
 
 ### 6. Live Meeting and Communication
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="55%">
-&#x20;     \<img src="./screenshots/06-live-meeting.png" alt="Pairwise live meeting interface" width="100%" />
-&#x20;   \</td>
-&#x20;   \<td width="45%">
-&#x20;     \<b>Live Collaboration Session\</b>
-&#x20;     \<p>The meeting interface brings mentor–student communication together through WebRTC-based audio/video and real-time messaging. Participants can communicate while working in their shared session workspace.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+<table>
+  <tr>
+    <td width="55%">
+      <img src="./screenshots/live-meeting.png" alt="Pairwise live meeting interface" width="100%" />
+    </td>
+    <td width="45%">
+      <b>Live Collaboration Session</b>
+      <p>The meeting interface brings mentor–student communication together through WebRTC-based audio/video and real-time messaging. Participants can communicate while working in their shared session workspace.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -302,15 +306,15 @@ flowchart TB
 
 ### Architecture Explanation
 
-| Layer                | Responsibility                                     |
-| -------------------- | -------------------------------------------------- |
-| Presentation Layer   | Dashboards, code editor, chat, and video interface |
-| API Layer            | Handles application requests and business logic    |
-| Authentication Layer | Verifies users and controls access                 |
-| Real-Time Layer      | Handles Socket.IO events and collaboration         |
-| Collaboration Layer  | Synchronizes shared code using Yjs                 |
-| Communication Layer  | Establishes audio/video using WebRTC               |
-| Data Layer           | Stores application data in PostgreSQL              |
+| Layer | Responsibility |
+|---|---|
+| Presentation Layer | Dashboards, code editor, chat, and video interface |
+| API Layer | Handles application requests and business logic |
+| Authentication Layer | Verifies users and controls access |
+| Real-Time Layer | Handles Socket.IO events and collaboration |
+| Collaboration Layer | Synchronizes shared code using Yjs |
+| Communication Layer | Establishes audio/video using WebRTC |
+| Data Layer | Stores application data in PostgreSQL |
 
 ## 🔄 Application Workflow
 
@@ -360,53 +364,53 @@ flowchart TD
 
 ### Frontend
 
-| Technology    | Purpose                                |
-| ------------- | -------------------------------------- |
-| React         | Component-based user interface         |
-| TypeScript    | Type safety and maintainable code      |
-| Vite          | Development server and build tooling   |
-| Tailwind CSS  | Styling and responsive layouts         |
-| Monaco Editor | Interactive code editor                |
-| Yjs           | Collaborative document synchronization |
+| Technology | Purpose |
+|---|---|
+| React | Component-based user interface |
+| TypeScript | Type safety and maintainable code |
+| Vite | Development server and build tooling |
+| Tailwind CSS | Styling and responsive layouts |
+| Monaco Editor | Interactive code editor |
+| Yjs | Collaborative document synchronization |
 
 ### Backend
 
-| Technology  | Purpose                                    |
-| ----------- | ------------------------------------------ |
-| Node.js     | JavaScript runtime                         |
-| Express.js  | REST API and server-side application logic |
-| TypeScript  | Backend type safety                        |
-| Socket.IO   | Real-time bidirectional communication      |
-| Drizzle ORM | Database queries and schema management     |
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | REST API and server-side application logic |
+| TypeScript | Backend type safety |
+| Socket.IO | Real-time bidirectional communication |
+| Drizzle ORM | Database queries and schema management |
 
 ### Database and Authentication
 
-| Technology              | Purpose                    |
-| ----------------------- | -------------------------- |
-| PostgreSQL              | Relational database        |
-| Neon                    | Managed PostgreSQL hosting |
-| Firebase Authentication | User authentication        |
-| scrypt                  | Password hashing           |
-| JWT                     | Token-based authentication |
+| Technology | Purpose |
+|---|---|
+| PostgreSQL | Relational database |
+| Neon | Managed PostgreSQL hosting |
+| Firebase Authentication | User authentication |
+| scrypt | Password hashing |
+| JWT | Token-based authentication |
 
 ### Real-Time Communication
 
-| Technology    | Purpose                                  |
-| ------------- | ---------------------------------------- |
-| WebRTC        | Peer-to-peer audio/video                 |
-| Socket.IO     | Signaling and real-time events           |
-| Yjs           | Conflict-resilient collaborative editing |
-| Monaco Editor | Shared programming workspace             |
+| Technology | Purpose |
+|---|---|
+| WebRTC | Peer-to-peer audio/video |
+| Socket.IO | Signaling and real-time events |
+| Yjs | Conflict-resilient collaborative editing |
+| Monaco Editor | Shared programming workspace |
 
 ### Development and Deployment
 
-| Tool               | Purpose                 |
-| ------------------ | ----------------------- |
+| Tool | Purpose |
+|---|---|
 | Visual Studio Code | Development environment |
-| Git                | Version control         |
-| GitHub             | Source code hosting     |
-| Render             | Application deployment  |
-| Neon               | Cloud database hosting  |
+| Git | Version control |
+| GitHub | Source code hosting |
+| Render | Application deployment |
+| Neon | Cloud database hosting |
 
 ---
 
@@ -469,14 +473,14 @@ Pairwise uses PostgreSQL as its relational database, with Drizzle ORM for schema
 
 The application includes the following main data entities:
 
-| Table             | Responsibility                        |
-| ----------------- | ------------------------------------- |
-| `users`           | User identity and account information |
-| `profiles`        | User profile information              |
-| `mentor_students` | Mentor–student relationships          |
-| `sessions`        | Mentorship session details and status |
-| `messages`        | Session-related chat messages         |
-| `code_documents`  | Collaborative code document data      |
+| Table | Responsibility |
+|---|---|
+| `users` | User identity and account information |
+| `profiles` | User profile information |
+| `mentor_students` | Mentor–student relationships |
+| `sessions` | Mentorship session details and status |
+| `messages` | Session-related chat messages |
+| `code_documents` | Collaborative code document data |
 
 ### Entity Relationship Diagram
 
@@ -572,29 +576,29 @@ The project follows a modular full-stack structure.
 Pairwise/
 │
 ├── screenshots/
-│   ├── 01-login-signup.png
-│   ├── 02-mentor-dashboard.png
-│   ├── 03-student-dashboard.png
-│   ├── 04-session-management.png
-│   ├── 05-collaborative-code-editor.png
-│   └── 06-live-meeting.png
+│   ├── login-signup.png
+│   ├── mentor-dashboard.png
+│   ├── student-dashboard.png
+│   ├── session-management.png
+│   ├── code-editor.png
+│   └── live-meeting.png
 │
 ├── src/
 │   ├── components/       # Reusable UI components
 │   ├── pages/            # Application pages
-│   ├── hooks/             # Custom React hooks
-│   ├── contexts/          # Application context
-│   ├── db/                # Database schema and configuration
-│   ├── server/            # API and Socket.IO logic
-│   ├── services/          # Application service modules
-│   ├── assets/            # Static assets
+│   ├── hooks/            # Custom React hooks
+│   ├── contexts/         # Application context
+│   ├── db/               # Database schema and configuration
+│   ├── server/           # API and Socket.IO logic
+│   ├── services/         # Application service modules
+│   ├── assets/           # Static assets
 │   └── ...
 │
-├── public/                # Public static files
-├── server.ts              # Express and HTTP server entry point
-├── vite.config.ts         # Vite configuration
-├── package.json           # Dependencies and scripts
-├── .env.example           # Environment variable template
+├── public/               # Public static files
+├── server.ts             # Express and HTTP server entry point
+├── vite.config.ts        # Vite configuration
+├── package.json          # Dependencies and scripts
+├── .env.example          # Environment variable template
 ├── .gitignore
 └── README.md
 ```
@@ -673,20 +677,20 @@ Create a `.env` file using `.env.example`.
 
 Common configuration variables include:
 
-| Variable                    | Description                            |
-| --------------------------- | -------------------------------------- |
-| `NODE_ENV`                  | Application environment                |
-| `PORT`                      | Server port                            |
-| `APP_URL`                   | Public application URL                 |
-| `CORS_ORIGIN`               | Allowed frontend origin                |
-| `SESSION_SECRET`            | Secret used for session/token security |
-| `DATABASE_URL`              | PostgreSQL connection string           |
-| `PG_SSL`                    | PostgreSQL SSL configuration           |
-| `FIREBASE_PROJECT_ID`       | Firebase project identifier            |
-| `VITE_FIREBASE_API_KEY`     | Firebase client API key                |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase authentication domain         |
-| `VITE_FIREBASE_PROJECT_ID`  | Firebase client project identifier     |
-| `VITE_FIREBASE_APP_ID`      | Firebase application identifier        |
+| Variable | Description |
+|---|---|
+| `NODE_ENV` | Application environment |
+| `PORT` | Server port |
+| `APP_URL` | Public application URL |
+| `CORS_ORIGIN` | Allowed frontend origin |
+| `SESSION_SECRET` | Secret used for session/token security |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `PG_SSL` | PostgreSQL SSL configuration |
+| `FIREBASE_PROJECT_ID` | Firebase project identifier |
+| `VITE_FIREBASE_API_KEY` | Firebase client API key |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase authentication domain |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase client project identifier |
+| `VITE_FIREBASE_APP_ID` | Firebase application identifier |
 
 Additional optional variables may be required for TURN or external code execution services.
 
@@ -715,12 +719,12 @@ flowchart TB
 
 ### Deployment Components
 
-| Service  | Responsibility                     |
-| -------- | ---------------------------------- |
-| GitHub   | Source code repository             |
-| Render   | Hosting the full-stack application |
-| Neon     | Managed PostgreSQL database        |
-| Firebase | Authentication services            |
+| Service | Responsibility |
+|---|---|
+| GitHub | Source code repository |
+| Render | Hosting the full-stack application |
+| Neon | Managed PostgreSQL database |
+| Firebase | Authentication services |
 
 ### Live Application
 
@@ -771,12 +775,8 @@ This project is available for educational and development purposes. Add a formal
 
 ---
 
-\<p align="center">
-&#x20; \<b>Pairwise – Learn Together. Build Together.\</b>
-&#x20; \<br/>
-&#x20; Built to make mentorship more interactive, collaborative, and practical.
-&#x20; \<br/>\<br/>
-&#x20; \<a href="[https://github.com/Akarsh-ui/Pairwise](https://github.com/Akarsh-ui/Pairwise)">GitHub Repository\</a>
-&#x20; \&nbsp; • \&nbsp;
-&#x20; \<a href="[https://pairwise-lpn4.onrender.com/](https://pairwise-lpn4.onrender.com/)">Live Demo\</a>
-\</p>
+## Pairwise – Learn Together. Build Together.
+
+Built to make mentorship more interactive, collaborative, and practical.
+
+[GitHub Repository](https://github.com/Akarsh-ui/Pairwise) | [Live Demo](https://pairwise-lpn4.onrender.com/)
