@@ -247,6 +247,8 @@ export function CollaborativeEditor({
   onAuthPermRef.current = onAuthoritativePermission;
   const activeDocContentRef = useRef(activeDoc?.content ?? '');
   activeDocContentRef.current = activeDoc?.content ?? '';
+  const currentMonacoLangRef = useRef(currentLangMeta.monacoId);
+  currentMonacoLangRef.current = currentLangMeta.monacoId;
 
   const [copied, setCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -733,6 +735,25 @@ export function CollaborativeEditor({
     [],
   );
 
+  const editorOptions = useMemo<MonacoNS.editor.IStandaloneEditorConstructionOptions>(
+    () => ({
+      readOnly: !canEdit,
+      fontSize: 14,
+      fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
+      lineHeight: 24,
+      minimap: { enabled: false },
+      scrollBeyondLastLine: false,
+      automaticLayout: true,
+      tabSize: 2,
+      insertSpaces: true,
+      wordWrap: 'on',
+      renderLineHighlight: 'line',
+      padding: { top: 18, bottom: 16 },
+      smoothScrolling: true,
+    }),
+    [canEdit],
+  );
+
   // Immediately enforce readOnly on the live Monaco instance whenever permission changes
   useEffect(() => {
     const editor = editorRef.current;
@@ -745,6 +766,7 @@ export function CollaborativeEditor({
   }, [canEdit, editorMounted]);
 
   // Keep Monaco model language aligned with the active document language
+  // without resetting code, Y.Doc, awareness cursors, or remounting the editor.
   useEffect(() => {
     const editor = editorRef.current;
     const monaco = monacoRef.current;
@@ -752,8 +774,9 @@ export function CollaborativeEditor({
     const model = editor.getModel();
     if (!model || model.isDisposed()) return;
     try {
-      if (model.getLanguageId() !== currentLangMeta.monacoId) {
-        monaco.editor.setModelLanguage(model, currentLangMeta.monacoId);
+      const targetLang = currentLangMeta.monacoId;
+      if (model.getLanguageId() !== targetLang) {
+        monaco.editor.setModelLanguage(model, targetLang);
       }
       scheduleCursorRender();
     } catch (err) {
@@ -824,6 +847,14 @@ export function CollaborativeEditor({
     const model = editor.getModel();
     if (model && !model.isDisposed()) {
       model.setEOL(monaco.editor.EndOfLineSequence.LF);
+      const desiredLang = currentMonacoLangRef.current;
+      if (desiredLang && model.getLanguageId() !== desiredLang) {
+        try {
+          monaco.editor.setModelLanguage(model, desiredLang);
+        } catch (err) {
+          console.warn('[pairwise:editor] failed to apply initial language:', err);
+        }
+      }
     }
 
     editor.updateOptions({ readOnly: !canEditRef.current });
@@ -1729,25 +1760,11 @@ export function CollaborativeEditor({
       <div ref={editorHostRef} className="flex-1 min-h-[160px] relative">
         <Editor
           height="100%"
-          language={currentLangMeta.monacoId}
+          defaultLanguage={currentLangMeta.monacoId}
           theme="pairwise-black"
           defaultValue=""
           onMount={handleMount}
-          options={{
-            readOnly: !canEdit,
-            fontSize: 14,
-            fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
-            lineHeight: 24,
-            minimap: { enabled: false },
-            scrollBeyondLastLine: false,
-            automaticLayout: true,
-            tabSize: 2,
-            insertSpaces: true,
-            wordWrap: 'on',
-            renderLineHighlight: 'line',
-            padding: { top: 18, bottom: 16 },
-            smoothScrolling: true,
-          }}
+          options={editorOptions}
         />
       </div>
 

@@ -143,6 +143,13 @@ export function SessionWorkspace({
   const micAudioCtxRef = useRef<AudioContext | null>(null);
   const micTimerRef = useRef<number | null>(null);
   const micTrackIdRef = useRef<string | null>(null);
+  const activeFilenameRef = useRef(activeFilename);
+  activeFilenameRef.current = activeFilename;
+  const languageSeqRef = useRef(0);
+  const pendingLanguageRef = useRef<
+    Map<string, { language: SupportedLanguage; seq: number }>
+  >(new Map());
+  const latestDocUpdatedAtRef = useRef<Map<string, number>>(new Map());
 
   const stopMicLevelMeter = useCallback(() => {
     if (micTimerRef.current !== null) {
@@ -306,6 +313,7 @@ export function SessionWorkspace({
         setLoading(true);
         setAccessError(null);
       }
+      const langSeqAtStart = languageSeqRef.current;
       try {
         const data = await apiFetch<{
           session: SessionSummary;
@@ -328,7 +336,35 @@ export function SessionWorkspace({
             ...d,
             language: normalizeLanguage(d.language),
           }));
-          setDocuments(normalizedDocs);
+          const langChangedDuringFetch =
+            languageSeqRef.current !== langSeqAtStart;
+          setDocuments((prev) => {
+            const prevByFile = new Map(prev.map((doc) => [doc.filename, doc]));
+            return normalizedDocs.map((d) => {
+              const pending = pendingLanguageRef.current.get(d.filename);
+              if (pending) {
+                return { ...d, language: pending.language };
+              }
+              const existing = prevByFile.get(d.filename);
+              if (existing && langChangedDuringFetch) {
+                return { ...d, language: existing.language };
+              }
+              const incomingMs = d.updatedAt ? Date.parse(d.updatedAt) : 0;
+              const latestKnownMs = latestDocUpdatedAtRef.current.get(d.filename) ?? 0;
+              if (
+                existing &&
+                Number.isFinite(incomingMs) &&
+                incomingMs > 0 &&
+                incomingMs < latestKnownMs
+              ) {
+                return { ...d, language: existing.language };
+              }
+              if (Number.isFinite(incomingMs) && incomingMs > 0) {
+                latestDocUpdatedAtRef.current.set(d.filename, incomingMs);
+              }
+              return d;
+            });
+          });
           if (normalizedDocs[0]) {
             setActiveFilename((prev) =>
               normalizedDocs.some((d) => d.filename === prev)
@@ -394,6 +430,9 @@ export function SessionWorkspace({
   useEffect(() => {
     if (loadedPublicIdRef.current === publicId) return;
     loadedPublicIdRef.current = publicId;
+    languageSeqRef.current = 0;
+    pendingLanguageRef.current.clear();
+    latestDocUpdatedAtRef.current.clear();
     void loadSession(false);
   }, [publicId, loadSession]);
 
@@ -867,27 +906,70 @@ export function SessionWorkspace({
       publicId: string;
       filename: string;
       language: SupportedLanguage;
+      updatedAt?: string;
     }) => {
       if (payload.publicId !== publicId) return;
       const nextLang = normalizeLanguage(payload.language);
+      const pending = pendingLanguageRef.current.get(payload.filename);
+      if (pending && pending.language !== nextLang) {
+        // Ignore stale broadcasts from an earlier change while a newer local change is in flight
+        return;
+      }
+      if (payload.updatedAt) {
+        const ms = Date.parse(payload.updatedAt);
+        if (Number.isFinite(ms) && ms > 0) {
+          const prevMs = latestDocUpdatedAtRef.current.get(payload.filename) ?? 0;
+          if (ms < prevMs) return;
+          latestDocUpdatedAtRef.current.set(payload.filename, ms);
+        }
+      }
       setDocuments((prev) =>
         prev.map((d) =>
           d.filename === payload.filename ? { ...d, language: nextLang } : d,
         ),
       );
+      if (payload.filename === activeFilenameRef.current) {
+        setSession((prev) =>
+          prev ? { ...prev, activeLanguage: nextLang } : prev,
+        );
+      }
     };
 
     const handleFilesChanged = async () => {
+      const langSeqAtStart = languageSeqRef.current;
       try {
         const docRes = await apiFetch<{ documents: CodeDocumentMeta[] }>(
           `/api/sessions/${encodeURIComponent(publicId)}/documents`,
         );
-        setDocuments(
-          docRes.documents.map((d) => ({
-            ...d,
-            language: normalizeLanguage(d.language),
-          })),
-        );
+        const langChangedDuringFetch =
+          languageSeqRef.current !== langSeqAtStart;
+        setDocuments((prev) => {
+          const prevByFile = new Map(prev.map((doc) => [doc.filename, doc]));
+          return docRes.documents.map((d) => {
+            const pending = pendingLanguageRef.current.get(d.filename);
+            if (pending) {
+              return { ...d, language: pending.language };
+            }
+            const existing = prevByFile.get(d.filename);
+            if (existing && langChangedDuringFetch) {
+              return { ...d, language: existing.language };
+            }
+            const incomingMs = d.updatedAt ? Date.parse(d.updatedAt) : 0;
+            const latestKnownMs = latestDocUpdatedAtRef.current.get(d.filename) ?? 0;
+            if (
+              existing &&
+              Number.isFinite(incomingMs) &&
+              incomingMs > 0 &&
+              incomingMs < latestKnownMs
+            ) {
+              return { ...d, language: existing.language };
+            }
+            if (Number.isFinite(incomingMs) && incomingMs > 0) {
+              latestDocUpdatedAtRef.current.set(d.filename, incomingMs);
+            }
+            return { ...d, language: normalizeLanguage(d.language) };
+          });
+        });
       } catch {
         // Ignore transient refresh errors
       }
@@ -1269,20 +1351,101 @@ export function SessionWorkspace({
 
   function handleLanguageChange(filename: string, language: SupportedLanguage) {
     const nextLang = normalizeLanguage(language);
+    const seq = ++languageSeqRef.current;
+    pendingLanguageRef.current.set(filename, { language: nextLang, seq });
+
     setDocuments((prev) =>
       prev.map((d) => (d.filename === filename ? { ...d, language: nextLang } : d)),
     );
-    if (socket?.connected && roomJoinedRef.current) {
-      socket.emit('code:language-change', {
-        publicId,
-        filename,
-        language: nextLang,
-      });
+    if (filename === activeFilenameRef.current) {
+      setSession((prev) =>
+        prev ? { ...prev, activeLanguage: nextLang } : prev,
+      );
     }
-    void apiFetch(`/api/sessions/${encodeURIComponent(publicId)}/language`, {
-      method: 'POST',
-      body: JSON.stringify({ filename, language: nextLang }),
-    }).catch(() => undefined);
+
+    const clearIfLatest = () => {
+      const current = pendingLanguageRef.current.get(filename);
+      if (current?.seq === seq) {
+        pendingLanguageRef.current.delete(filename);
+      }
+    };
+
+    const persistViaHttp = () => {
+      void apiFetch<{ ok: boolean; language?: SupportedLanguage; updatedAt?: string }>(
+        `/api/sessions/${encodeURIComponent(publicId)}/language`,
+        {
+          method: 'POST',
+          body: JSON.stringify({ filename, language: nextLang }),
+        },
+      )
+        .then((res) => {
+          const current = pendingLanguageRef.current.get(filename);
+          if (current?.seq !== seq) return;
+          if (res.updatedAt) {
+            const ms = Date.parse(res.updatedAt);
+            if (Number.isFinite(ms) && ms > 0) {
+              latestDocUpdatedAtRef.current.set(filename, ms);
+            }
+          }
+          clearIfLatest();
+        })
+        .catch((err: unknown) => {
+          const current = pendingLanguageRef.current.get(filename);
+          if (current?.seq !== seq) return;
+          clearIfLatest();
+          onNotifyRef.current(
+            'error',
+            err instanceof Error ? err.message : 'Could not update language.',
+          );
+          void loadSession(true);
+        });
+    };
+
+    if (socket?.connected && roomJoinedRef.current) {
+      let settled = false;
+      const fallbackTimer = window.setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        persistViaHttp();
+      }, 4000);
+
+      socket.emit(
+        'code:language-change',
+        {
+          publicId,
+          filename,
+          language: nextLang,
+        },
+        (ack?: { ok: boolean; language?: string; updatedAt?: string; error?: string }) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(fallbackTimer);
+
+          const current = pendingLanguageRef.current.get(filename);
+          if (current?.seq !== seq) return;
+
+          if (!ack?.ok) {
+            clearIfLatest();
+            onNotifyRef.current(
+              'error',
+              ack?.error || 'Could not update language.',
+            );
+            void loadSession(true);
+            return;
+          }
+
+          if (ack.updatedAt) {
+            const ms = Date.parse(ack.updatedAt);
+            if (Number.isFinite(ms) && ms > 0) {
+              latestDocUpdatedAtRef.current.set(filename, ms);
+            }
+          }
+          clearIfLatest();
+        },
+      );
+    } else {
+      persistViaHttp();
+    }
   }
 
   async function handleCopyInviteLink() {
